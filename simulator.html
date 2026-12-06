@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>다주택자 양도세·종부세 시뮬레이터 | 라이즈세무회계</title>
+  <meta name="description" content="보유 주택의 매도 연도(2027년·2028년·2029년 이후)에 따른 양도소득세(다주택 중과율 반영) 및 연도별 종합부동산세 예상 세액 시뮬레이션." />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-G52BYKK1SJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-G52BYKK1SJ');
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .sim-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sim-form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .sim-check-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .sim-check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .sim-check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--brand);
+    }
+
+    .sim-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 18px;
+    }
+
+    .sim-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .sim-table th,
+    .sim-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .sim-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .btn-edit-prop {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      border-radius: 4px;
+      border: 1px solid #bfdbfe;
+      background: var(--brand-tint);
+      color: var(--brand);
+      cursor: pointer;
+      margin-right: 4px;
+    }
+
+    .btn-del-prop {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      border-radius: 4px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      cursor: pointer;
+    }
+
+    /* Drag & Drop Sell Slots */
+    .board-group-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .board-group-label.sell-label {
+      color: var(--brand);
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .hold-slot-wrap .slot-col {
+      min-height: 150px;
+      background: #f8fafc;
+      border: 1.5px dashed var(--border-strong);
+    }
+
+    .hold-slot-wrap .slot-dropzone {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .hold-slot-wrap .slot-empty {
+      grid-column: 1 / -1;
+      padding: 20px 8px;
+    }
+
+    .sell-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .slot-col {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      min-height: 270px;
+    }
+
+    .sell-board .slot-col {
+      border-top: 3px solid var(--brand);
+      background: #f4f7fc;
+    }
+
+    .slot-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .slot-header h3 {
+      margin: 0 0 2px;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .slot-header span {
+      font-size: 12px;
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .slot-count {
+      background: var(--brand-tint);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .slot-dropzone {
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background var(--transition);
+    }
+
+    .slot-dropzone.drag-over {
+      background: var(--brand-tint-2);
+    }
+
+    .slot-empty {
+      margin: auto;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-light);
+      padding: 24px 8px;
+    }
+
+    .prop-drag-card {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--brand);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      cursor: grab;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .prop-drag-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .prop-drag-card.dragging {
+      opacity: 0.5;
+    }
+
+    .prop-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .drag-handle {
+      color: var(--ink-light);
+      font-size: 14px;
+      user-select: none;
+    }
+
+    .prop-card-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .june-row {
+      margin-bottom: 10px;
+    }
+
+    .june-row label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .june-row select {
+      width: 100%;
+      font-size: 12px;
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--bg-subtle);
+    }
+
+    .slot-pill-row {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .slot-pill {
+      flex: 1;
+      padding: 4px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .slot-pill.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    /* Results KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .kpi-box.kpi-total {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .kpi-box span {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-box.kpi-total span {
+      color: #dbeafe;
+    }
+
+    .kpi-box strong {
+      display: block;
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 800;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+
+    .kpi-box.kpi-total strong {
+      color: #fff;
+    }
+
+    .kpi-box small {
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    .kpi-box.kpi-total small {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .tag-exempt, .tag-heavy, .tag-normal {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    .tag-exempt { background: #ecfdf5; color: #065f46; }
+    .tag-heavy { background: #fef2f2; color: #b91c1c; }
+    .tag-normal { background: var(--brand-tint); color: var(--brand); }
+
+    @media (max-width: 992px) {
+      .sim-form-grid { grid-template-columns: repeat(2, 1fr); }
+      .sell-board { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .sim-form-grid { grid-template-columns: 1fr; }
+      .sell-board { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="라이즈세무회계 홈">
+        <img src="assets/images/logo-horizontal.png" alt="라이즈세무회계 로고" />
+      </a>
+      <nav class="nav-desktop" aria-label="주 메뉴">
+        <ul class="nav-links">
+          <li><a href="about.html">세무사 소개</a></li>
+          <li><a href="office.html">사무실 안내</a></li>
+          <li><a href="services.html">업무 안내</a></li>
+          <li><a href="insights.html">세무칼럼</a></li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary btn-sm">상담 안내</a>
+      </nav>
+      <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav-mobile" aria-label="모바일 메뉴">
+    <a href="about.html">세무사 소개</a>
+    <a href="office.html">사무실 안내</a>
+    <a href="services.html">업무 안내</a>
+    <a href="insights.html">세무칼럼</a>
+    <a href="contact.html" class="btn btn-primary">상담 안내 및 신청</a>
+  </nav>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-eyebrow">Tax Simulation (Beta)</span>
+        <h1>다주택자 양도세 · 종부세 시뮬레이터</h1>
+        <p>보유 주택을 입력하고 <strong>2027 · 2028 · 2029년 이후 매도 슬롯</strong>에 배치하여 연도별 양도소득세와 종합부동산세 변화를 비교해 보세요.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- STEP 1: 주택 입력 -->
+        <div class="sim-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
+            <div>
+              <span class="section-eyebrow" style="margin-bottom: 4px;">STEP 1</span>
+              <h2 style="margin: 0; font-size: 22px;">보유 주택 등록</h2>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="export-json-btn" class="btn btn-outline btn-sm">파일로 저장</button>
+              <button type="button" id="import-json-btn" class="btn btn-outline btn-sm">파일 불러오기</button>
+              <input type="file" id="import-file-input" accept=".json,application/json" style="display: none;" />
+              <button type="button" id="clear-all-btn" class="btn btn-outline btn-sm">전체 비우기</button>
+            </div>
+          </div>
+
+          <form id="prop-form">
+            <div class="sim-form-grid">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="f-name">주택명 *</label>
+                <input id="f-name" type="text" class="form-control" placeholder="예: 잠실 엘스 34평" required />
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="f-acq">취득가액 (원) *</label>
+                <input id="f-acq" type="text" inputmode="numeric" class="form-control money-input" placeholder="예: 1,200,000,000" required />
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="f-sell">예상 양도가액 (원) *</label>
+                <input id="f-sell" type="text" inputmode="numeric" class="form-control money-input" placeholder="예: 2,200,000,000" required />
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="f-pub">공시가격 (원 · 종부세용) *</label>
+                <input id="f-pub" type="text" inputmode="numeric" class="form-control money-input" placeholder="예: 1,550,000,000" required />
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="f-hold">현재 보유기간 (년)</label>
+                <input id="f-hold" type="number" min="0" max="50" class="form-control" placeholder="예: 5" value="5" />
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="f-reside">실거주기간 (년)</label>
+                <input id="f-reside" type="number" min="0" max="50" class="form-control" placeholder="예: 2" value="0" />
+              </div>
+              <div class="form-group" style="margin-bottom: 0; grid-column: span 2; display: flex; align-items: flex-end; gap: 8px;">
+                <button type="submit" id="prop-submit-btn" class="btn btn-primary" style="flex: 1;">+ 주택 추가하기</button>
+                <button type="button" id="cancel-edit-btn" class="btn btn-outline" style="display: none;">취소</button>
+              </div>
+            </div>
+
+            <div class="sim-check-row">
+              <label><input id="f-reg" type="checkbox" checked /> 조정대상지역 소재</label>
+              <label><input id="f-joint" type="checkbox" /> 부부 공동명의 (50:50)</label>
+              <label><input id="f-rental" type="checkbox" /> 장기임대주택(8년)</label>
+            </div>
+          </form>
+
+          <div class="sim-table-wrap">
+            <table class="sim-table">
+              <thead>
+                <tr>
+                  <th>주택명 / 구분</th>
+                  <th>취득가액</th>
+                  <th>예상 양도가액</th>
+                  <th>공시가격</th>
+                  <th>보유·거주</th>
+                  <th>매도 계획</th>
+                  <th>관리</th>
+                </tr>
+              </thead>
+              <tbody id="prop-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- STEP 2: 매도 슬롯 보드 -->
+        <div class="sim-card">
+          <div>
+            <span class="section-eyebrow" style="margin-bottom: 4px;">STEP 2</span>
+            <h2 style="margin: 0 0 6px; font-size: 22px;">매도 연도 슬롯 배치 (드래그 또는 버튼 이동)</h2>
+            <p style="margin: 0; font-size: 14px; color: var(--ink-muted);">
+              주택 카드를 원하는 연도 슬롯으로 끌어다 놓으세요. (조정지역 다주택 중과: <strong>27년 +5%/+10%</strong>, <strong>28년 +10%/+15%</strong>, <strong>29년+ +20%/+30%</strong> · 다주택자 장기보유특별공제 배제)
+            </p>
+          </div>
+
+          <div id="sell-board"></div>
+
+          <div style="margin-top: 24px; text-align: center;">
+            <button type="button" id="calc-btn" class="btn btn-primary" style="padding: 15px 40px; font-size: 16px;">
+              양도소득세 · 종부세 시뮬레이션 계산하기
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: 계산 결과 -->
+        <div id="sim-results" class="sim-card">
+          <span class="section-eyebrow" style="margin-bottom: 4px;">STEP 3</span>
+          <h2 style="margin: 0 0 20px; font-size: 22px;">연도별 예상 세액 시뮬레이션 결과</h2>
+
+          <div id="sim-kpi" class="kpi-grid"></div>
+
+          <h3 style="font-size: 18px; margin: 24px 0 10px;">① 연도별 양도소득세 예상 내역</h3>
+          <div class="sim-table-wrap">
+            <table class="sim-table">
+              <thead>
+                <tr>
+                  <th>매도 연도</th>
+                  <th>매도 시 보유수</th>
+                  <th>매도 주택 및 과세유형</th>
+                  <th>합산 과세표준</th>
+                  <th>적용 세율</th>
+                  <th>양도소득세 (지방세)</th>
+                  <th>총 납부예상액</th>
+                </tr>
+              </thead>
+              <tbody id="cgt-result-body"></tbody>
+            </table>
+          </div>
+
+          <h3 style="font-size: 18px; margin: 32px 0 10px;">② 연도별 종합부동산세 예상 내역 (매년 6월 1일 보유 기준)</h3>
+          <div class="sim-table-wrap">
+            <table class="sim-table">
+              <thead>
+                <tr>
+                  <th>과세 연도</th>
+                  <th>6.1 기준 보유수</th>
+                  <th>공시가격 합계</th>
+                  <th>적용 구분</th>
+                  <th>과세표준 (공정시장비율 반영)</th>
+                  <th>종부세 (농특세)</th>
+                  <th>총 납부예상액</th>
+                </tr>
+              </thead>
+              <tbody id="comp-result-body"></tbody>
+            </table>
+          </div>
+
+          <div style="margin-top: 28px; padding: 20px 22px; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: var(--radius-sm); font-size: 13.5px; color: #78350f; line-height: 1.75;">
+            <strong style="font-size: 14.5px; color: #92400e;">※ 중요 안내 및 면책사항 (필독)</strong><br />
+            1. 본 시뮬레이터는 입력하신 단순 가정에 따른 <strong>개략적인 참고용 추정치</strong>이며, <strong>계산식 단순화·개별 사실관계 누락·세법 해석 및 개정 등으로 인해 실제 세액과 차이가 나거나 계산 오류가 있을 수 있습니다.</strong><br />
+            2. 실제 세액은 일시적 2주택 비과세, 임대주택 합산배제 요건, 종부세 고령자·장기보유 세액공제, 세부담 상한(150%), 필요경비 및 향후 세법 개정에 따라 크게 달라질 수 있습니다.<br />
+            3. <strong>본 시뮬레이션 결과만을 근거로 매도·보유 등 의사결정을 하시어 발생하는 세무상·재산상 불이익이나 모든 결과에 대하여 라이즈세무회계는 어떠한 법적 책임도 지지 않습니다.</strong> 정확한 세액 검토 및 매도 전략 수립은 반드시 정식 세무 상담을 통해 확인하시기 바랍니다.
+          </div>
+
+          <div style="margin-top: 24px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href="contact.html" class="btn btn-primary">상담 신청</a>
+            <a href="http://pf.kakao.com/_WjQQn/chat" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <img src="assets/images/kakao-logo.png" alt="카카오톡" style="width: 18px; height: 18px;" />
+              카카오톡 문의
+            </a>
+            <button type="button" id="export-excel-btn" class="btn btn-outline">결과 엑셀로 저장하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">
+            <img src="assets/images/logo-horizontal-white.png" alt="라이즈세무회계" />
+          </div>
+          <div class="footer-info">
+            <span><strong>상호:</strong> 라이즈세무회계 &nbsp;|&nbsp; <strong>대표자:</strong> 신상훈 &nbsp;|&nbsp; <strong>사업자등록번호:</strong> 171-14-02869</span>
+            <span><strong>주소:</strong> 서울특별시 송파구 백제고분로7길 41, 2층 201-A호 (잠실동, NS파인트리)</span>
+            <span><strong>대표전화:</strong> 02-422-1263 &nbsp;|&nbsp; <strong>팩스:</strong> 02-422-1264 &nbsp;|&nbsp; <strong>이메일:</strong> risejamsil@naver.com</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="about.html">세무사 소개</a>
+          <a href="office.html">사무실 안내</a>
+          <a href="office.html#location">오시는 길</a>
+          <a href="services.html">업무 안내</a>
+          <a href="insights.html">세무칼럼</a>
+          <a href="contact.html">상담 안내</a>
+          <a href="http://pf.kakao.com/_WjQQn/chat" target="_blank" rel="noopener noreferrer">카카오톡 채널</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 라이즈세무회계 (Rise Tax Accounting). All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="privacy.html">개인정보처리방침</a>
+          <a href="terms.html">이용약관</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="assets/js/simulator.js"></script>
+</body>
+</html>
