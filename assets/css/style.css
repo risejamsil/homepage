@@ -933,7 +933,7 @@ button, input, select, textarea {
 }
 
 textarea.form-control {
-  min-height: 120px;
+  min-height: 240px;
   resize: vertical;
 }
 
