@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.risetax.kr/sitemap.xml

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>법인세 세액 계산 방법과 세율(누진공제) | 라이즈세무회계</title>
+  <meta name="description" content="사업을 개인의 명의로 하게 되면 1년간 벌어들인 소득에 대해 종합소득세를 신고하여 납부하고, 법인을 만들어서 주식회사, 유한회사 등 법인으로 사업을 하게 되면 개인과는 별도로 법인의 소득에 대하여 법인세를 신고하고 납부합니다. 나 혼자 주주인..." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="법인세 세액 계산 방법과 세율(누진공제) | 라이즈세무회계" />
+  <meta property="og:description" content="사업을 개인의 명의로 하게 되면 1년간 벌어들인 소득에 대해 종합소득세를 신고하여 납부하고, 법인을 만들어서 주식회사, 유한회사 등 법인으로 사업을 하게 되면 개인과는 별도로 법인의 소득에 대하여 법인세를 신고하고 납부합니다. 나 혼자 주주인..." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "법인세 세액 계산 방법과 세율(누진공제)", "datePublished": "2024-02-29", "description": "사업을 개인의 명의로 하게 되면 1년간 벌어들인 소득에 대해 종합소득세를 신고하여 납부하고, 법인을 만들어서 주식회사, 유한회사 등 법인으로 사업을 하게 되면 개인과는 별도로 법인의 소득에 대하여 법인세를 신고하고 납부합니다. 나 혼자 주주인...", "author": {"@type": "Person", "name": "신상훈 세무사"}, "publisher": {"@type": "Organization", "name": "라이즈세무회계"}}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo" aria-label="라이즈세무회계 홈">
+        <img src="../assets/images/logo-horizontal.png" alt="라이즈세무회계 로고" />
+      </a>
+      <nav class="nav-desktop" aria-label="주 메뉴">
+        <ul class="nav-links">
+          <li><a href="../about.html">세무사 소개</a></li>
+          <li><a href="../office.html">사무실 안내</a></li>
+          <li><a href="../services.html">업무 안내</a></li>
+          <li><a href="../insights.html" class="active">세무칼럼</a></li>
+        </ul>
+        <a href="../contact.html" class="btn btn-primary btn-sm">상담 안내</a>
+      </nav>
+      <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav-mobile" aria-label="모바일 메뉴">
+    <a href="../about.html">세무사 소개</a>
+    <a href="../office.html">사무실 안내</a>
+    <a href="../services.html">업무 안내</a>
+    <a href="../insights.html" class="active">세무칼럼</a>
+    <a href="../contact.html" class="btn btn-primary">상담 안내 및 신청</a>
+  </nav>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="max-width: 860px;">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap;">
+          <span class="blog-cat">법인세</span>
+          <span class="blog-date">2024-02-29</span>
+        </div>
+        <h1 style="font-size: clamp(24px, 3vw, 34px); line-height: 1.35;">법인세 세액 계산 방법과 세율(누진공제)</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width: 860px;">
+        <article class="post-article">
+          <span>
+                                        
+                                    </a>
+                                
+                        
+                    
+                    
+                
+                
+                    
+                        
+                            
+                                    <p><span>사업을 개인의 명의로 하게 되면 1년간 벌어들인 소득에 대해 종합소득세를 신고하여 납부하고,</span></p><p><span>법인을 만들어서 주식회사, 유한회사 등 법인으로 사업을 하게 되면 개인과는 별도로 법인의 소득에 대하여 법인세를 신고하고 납부합니다. </span></p><p><span>나 혼자 주주인 1인 법인이라고 하더라도, 개인의 소득과는 합산하지 않고 별도로 계산하므로, 개인 사업과 법인 사업을 같이 하는 경우에는, 소득세 1번, 법인세 1번 총 2번의 세금신고를 해야 합니다.</span></p><p><span>같은 업종의 사업을 하여 똑같은 매출과 비용이 있다고 하더라도, 법인으로 할 때와 개인으로 할 때의 내야 할 세금을 다릅니다.</span></p><p><span>왜 그럴까요? </span></p><p><span>소득세와 법인세의 세금을 계산하는 구조가 완전 다르기 때문입니다.  </span></p><p><span>대개의 경우는 개인일 때의 세금이 더 많은 편인데, 이는 소득세의 세율이 더 세기 때문입니다.</span></p><p><span>이런 이유로 개인으로 사업을 하다가 규모가 좀 커지게 되면 세금이 너무 부담되어 법인으로 전환을 할지를 고민하기도 합니다.</span></p>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            <blockquote>
+                                <p><span>법인세 세무조정이란 무엇인가?</span></p>
+                            </blockquote>
+                        
+                    
+                
+                
+                    
+                        
+                            
+                                    <p><span>법인세 계산 방법을 알아보자면 먼저 세무조정에 대한 개념 이해가 필요합니다.</span></p><p><span>사업 소득에 대한 세금은 어떤 세금이든 일단은 사업하고 벌은 돈, 남은 돈 즉 당기순이익 또는 당기순손실(Net income or loss)에서 시작을 합니다.</span></p><p><span>법인의 당기순손익은 기업회계기준에 따른 재무제표 상의 당기순손익을 말합니다.</span></p><p><span>그런데 세금이란 번 돈만큼 내는 것이므로, 매출보다는 당기순손익이 더 중요합니다. </span></p><p><span>하지만 세법상 번 돈과 기업회계기준 상 번 돈은 다르다는 큰 문제가 있습니다.</span></p><p><span>아무래도 세법상 번 돈은 비용을 좀 더 깐깐하게 인정하여 주고, 매출은 크게 잡으려는 경향이 있습니다. </span></p><p><span>기본적으로는 회계기준을 인정해 주지만, 세법과 다른 부분에 대해서는 세법에 맞게 소득을 조정합니다.</span></p><p><span>이런 과정을 &quot;</span><span><b>세무조정</b></span><span>&quot;이라고 합니다.</span></p><p><span>가령 회계장부 상에는 접대비를 1억원 계상되어 비용으로 잡혀있다고 해도 세법상 접대비는 한도가 있으므로 세법상 접대비 한도 이상의 금액은 비용으로 인정되지 않습니다. 따라서 접대비 세무조정을 하면 그 차이 금액만큼 이익이 증가하는 식입니다.</span></p><p><span>그래서 회계기준 상으로는 손실이 났지만 세무조정을 통하면 이익이 있는 것으로 나올 수도 있습니다.</span></p><p><span>이 부분이 법인세 계산의 핵심이며, 법인에 세무조사를 나오게 되면 대부분 자세히 들여다보는 것도 세무조정을 제대로 했냐 하는 부분입니다.</span></p><p><span>이러한 세무조정을 하게 되면 세법상 세금 계산의 기초가 되는 과세 대상 소득금액이 나옵니다.</span></p>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            <blockquote>
+                                <p><span>법인세의 기본 계산 구조</span></p>
+                            </blockquote>
+                        
+                    
+                
+                
+                    
+                        
+                            
+                                    <p><span>법인세 계산구조를 간단히 나열하면 아래와 같습니다.</span></p>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            
+                                <div class="post-table-wrap"><table>
+                                    <tbody><tr><td>
+                                                <p><span>당기순손익</span></p>
+                
+                                    </td><td>
+                                                <p><span>회사 재무제표상 당기순손익</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>(±) 세무조정</span></p>
+                
+                                    </td><td>
+                                                <p><span>익금산입, 손금불산입 : 소득(이익)이 증가하는 조정 = 가산조정</span></p><p><span>손금산입, 익금불산입: 소득(이익)이 감소하는 조정  = 차감조정</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>차가감소득금액</span></p>
+                
+                                    </td><td>
+                                                <p><span>세무조정을 한 뒤 세법 상 소득금액 </span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>(±) 기부금 조정</span></p>
+                
+                                    </td><td>
+                                                <p><span>기부금한도초과 및 이월액 조정</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>각 사업연도 소득금액</span></p>
+                
+                                    </td><td>
+                                                <p><span>기부금 조정까지 마친 후의 소득금액, 통칭 &quot;각사소득금액&quot;</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>(-) 이·비·소</span></p>
+                
+                                    </td><td>
+                                                <p><span>△ 이월결손금 : 15년 이내  발생한 결손금 공제</span></p><p><span>△ 비과세 : 비과세 소득금액을 뺀다</span></p><p><span>△ 소득공제: 소득에서 빼주는 공제금액</span></p><p><span>* 이 3가지 공제항목을 줄여서 &quot;이비소&quot;라고도 함.</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>과세표준</span></p>
+                
+                                    </td><td>
+                                                <p><span> 각사소득금액 - 이비소</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>산출세액</span></p>
+                
+                                    </td><td>
+                                                <p><span> 과세표준 × 세율</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>(-)공제감면세액</span></p>
+                
+                                    </td><td>
+                                                <p><span>각종 세액감면(고용증대세액공제, 중소기업특별세액감 등등)</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>(+) 가산세</span></p><p><span>(-) 기납부세액</span></p>
+                
+                                    </td><td>
+                                                <p><span>각종 가산세를 더하고, 기납부세액을 공제</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>차감 납부할 세액</span></p>
+                
+                                    </td><td>
+                                                <p><span> 최종 법인세 신고 시 납부할 세금</span></p>
+                
+                                    </td></tr></tbody>
+                                </table></div>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            
+                                    <p><span>회계사, 세무사 시험의 세무회계 과목은 대부분 세무조정에 대한 내용일 만큼 , 세무조정이 가장 중요한 부분이며, </span></p><p><span>최근 뜨거운 법인 경정청구 컨설팅은 주로 공제감면세액 부분에서 각종 감면이나 공제 항목 들을 발굴하여 낼 세금을 줄이거나, 이미 납부한 세금을 돌려받게 하는 것입니다.</span></p>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            <blockquote>
+                                <p><span>법인세 세율 및 누진공제액</span></p>
+                            </blockquote>
+                        
+                    
+                
+                
+                    
+                        
+                            
+                                    <p><span>소득세 세율은 최고 구간에서 45%인 반면 법인세는 최고 구간이 24%로 매우 저렴(?)합니다.</span></p><p><span>법인세 세율을 살펴보면 아래와 같습니다. (법인세법 제55조 세율)</span></p><p><span><b></b></span></p>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            
+                                <div class="post-table-wrap"><table>
+                                    <tbody><tr><td>
+                                                <p><span>과세표준</span></p>
+                
+                                    </td><td>
+                                                <p><span>세율</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>2억원 이하</span></p>
+                
+                                    </td><td>
+                                                <p><span>9%</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>2억원 초과 ~ 200억원 이하</span></p>
+                
+                                    </td><td>
+                                                <p><span>19%</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>200억원 초과 ~ 3,000억 이하</span></p>
+                
+                                    </td><td>
+                                                <p><span>21%</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>3,000억원 초과</span></p>
+                
+                                    </td><td>
+                                                <p><span>24%</span></p>
+                
+                                    </td></tr></tbody>
+                                </table></div>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            
+                                    <p><span>초과 누진세율이기 때문에, 각 구간별로 세율이 다르게 적용이 됩니다.</span></p><p><span>예를 들어 과세표준이 20억원 이라면, 세금은 아래와 같이 계산합니다.</span></p><p><span>2억원 × 9% + (20억원 - 2억원) × 19% = 3.6억원</span></p><p><span>빼기 곱하기를 여러번 해야 해서 귀찬기 때문에, 직접 계산할 일이 혹시 있으면 아래와 같은 누진공제액을 이용합니다.</span></p>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            
+                                <div class="post-table-wrap"><table>
+                                    <tbody><tr><td>
+                                                <p><span>과세표준 구간</span></p>
+                
+                                    </td><td>
+                                                <p><span>세율</span></p>
+                
+                                    </td><td>
+                                                <p><span>누진공제액</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>2억원 이하</span></p>
+                
+                                    </td><td>
+                                                <p><span>9%</span></p>
+                
+                                    </td><td>
+                                                <p><span>-</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>2억원 초과 ~ 200억원 이하</span></p>
+                
+                                    </td><td>
+                                                <p><span>19%</span></p>
+                
+                                    </td><td>
+                                                <p><span>2,000만원</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>200억원 초과 ~ 3,000억 이하</span></p>
+                
+                                    </td><td>
+                                                <p><span>21%</span></p>
+                
+                                    </td><td>
+                                                <p><span>42,000만원</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>3,000억원 초과</span></p>
+                
+                                    </td><td>
+                                                <p><span>24%</span></p>
+                
+                                    </td><td>
+                                                <p><span>942,000만원</span></p>
+                
+                                    </td></tr></tbody>
+                                </table></div>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            
+                                    <p><span>누진공제액으로 다시 계산해 보면</span></p><p><span>20억원 × 19% - 2,000만원 = 3.6억원</span></p><p><span>빠르게 구할 수 있다는 것을 알 수 있습니다.</span></p>
+          <p class="post-footer-date">작성일: 2024-02-29</p>
+        </article>
+
+        <div class="post-actions-bar">
+          <a href="../insights.html" class="btn btn-outline btn-sm">← 칼럼 목록으로</a>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-outline btn-sm copy-link-btn" data-copy-link>이 글 링크 복사하기</button>
+            <a href="https://blog.naver.com/veltax/223369378935" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">블로그에서 보기</a>
+          </div>
+        </div>
+
+        <aside class="post-author-box">
+          <img src="../assets/images/profile-shin.png" alt="신상훈 대표세무사" class="post-author-img" />
+          <div style="flex: 1;">
+            <span class="section-eyebrow" style="margin-bottom: 4px;">Rise Tax Accounting</span>
+            <h2 style="margin: 0 0 6px; font-size: 20px;">신상훈 대표세무사</h2>
+            <p style="margin: 0 0 14px; font-size: 14.5px; color: var(--ink-muted);">
+              국세청 11년·국민건강보험공단 5년 근무 경력의 대표세무사가 직접 상담해 드립니다.
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="../contact.html" class="btn btn-primary btn-sm">이 주제로 상담 신청하기</a>
+              <a href="http://pf.kakao.com/_WjQQn/chat" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <img src="../assets/images/kakao-logo.png" alt="카카오톡" style="width: 18px; height: 18px; flex-shrink: 0;" />
+                카카오톡 1:1 문의
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">
+            <img src="../assets/images/logo-horizontal-white.png" alt="라이즈세무회계" />
+          </div>
+          <div class="footer-info">
+            <span><strong>상호:</strong> 라이즈세무회계 &nbsp;|&nbsp; <strong>대표자:</strong> 신상훈 &nbsp;|&nbsp; <strong>사업자등록번호:</strong> 171-14-02869</span>
+            <span><strong>주소:</strong> 서울특별시 송파구 백제고분로7길 41, 2층 201-A호 (잠실동, NS파인트리)</span>
+            <span><strong>대표전화:</strong> 02-422-1263 &nbsp;|&nbsp; <strong>팩스:</strong> 02-422-1264 &nbsp;|&nbsp; <strong>이메일:</strong> risejamsil@naver.com</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="../about.html">세무사 소개</a>
+          <a href="../office.html">사무실 안내</a>
+          <a href="../office.html#location">오시는 길</a>
+          <a href="../services.html">업무 안내</a>
+          <a href="../insights.html">세무칼럼</a>
+          <a href="../contact.html">상담 안내</a>
+          <a href="http://pf.kakao.com/_WjQQn/chat" target="_blank" rel="noopener noreferrer">카카오톡 채널</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 라이즈세무회계 (Rise Tax Accounting). All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="../privacy.html">개인정보처리방침</a>
+          <a href="../terms.html">이용약관</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar">
+    <a href="tel:02-422-1263" class="sticky-call">전화 상담</a>
+    <a href="http://pf.kakao.com/_WjQQn/chat" target="_blank" rel="noopener noreferrer" class="sticky-kakao">카톡 문의</a>
+    <a href="../contact.html" class="sticky-consult">상담 신청</a>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

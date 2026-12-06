@@ -1,0 +1,5 @@
+# 민감한 원본 자료 및 로컬 작업 파일은 배포/저장소에서 제외
+resource/
+*.ai
+.DS_Store
+Thumbs.db

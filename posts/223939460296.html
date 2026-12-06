@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>퇴직금과 세금:  퇴직소득세 계산 방법(엑셀 프로그램), 지급명세서, 퇴직연금(DC,DB) 이연퇴직소득세 | 라이즈세무회계</title>
+  <meta name="description" content="퇴직금과 세금 회사를 다니다 그만두면 퇴직금이란 것을 받을 수 있습니다. 퇴직금은 【근로자퇴직급여보장법】이라는 법에 정해져 있기 때문에 무조건 줘야 하는 금액입니다. 퇴직금 지급대상은 근로계약을 체결한 근로자로서 1년 이상 근무하고 퇴직하는 ..." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="퇴직금과 세금:  퇴직소득세 계산 방법(엑셀 프로그램), 지급명세서, 퇴직연금(DC,DB) 이연퇴직소득세 | 라이즈세무회계" />
+  <meta property="og:description" content="퇴직금과 세금 회사를 다니다 그만두면 퇴직금이란 것을 받을 수 있습니다. 퇴직금은 【근로자퇴직급여보장법】이라는 법에 정해져 있기 때문에 무조건 줘야 하는 금액입니다. 퇴직금 지급대상은 근로계약을 체결한 근로자로서 1년 이상 근무하고 퇴직하는 ..." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "퇴직금과 세금:  퇴직소득세 계산 방법(엑셀 프로그램), 지급명세서, 퇴직연금(DC,DB) 이연퇴직소득세", "datePublished": "2025-07-21", "description": "퇴직금과 세금 회사를 다니다 그만두면 퇴직금이란 것을 받을 수 있습니다. 퇴직금은 【근로자퇴직급여보장법】이라는 법에 정해져 있기 때문에 무조건 줘야 하는 금액입니다. 퇴직금 지급대상은 근로계약을 체결한 근로자로서 1년 이상 근무하고 퇴직하는 ...", "author": {"@type": "Person", "name": "신상훈 세무사"}, "publisher": {"@type": "Organization", "name": "라이즈세무회계"}}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo" aria-label="라이즈세무회계 홈">
+        <img src="../assets/images/logo-horizontal.png" alt="라이즈세무회계 로고" />
+      </a>
+      <nav class="nav-desktop" aria-label="주 메뉴">
+        <ul class="nav-links">
+          <li><a href="../about.html">세무사 소개</a></li>
+          <li><a href="../office.html">사무실 안내</a></li>
+          <li><a href="../services.html">업무 안내</a></li>
+          <li><a href="../insights.html" class="active">세무칼럼</a></li>
+        </ul>
+        <a href="../contact.html" class="btn btn-primary btn-sm">상담 안내</a>
+      </nav>
+      <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav-mobile" aria-label="모바일 메뉴">
+    <a href="../about.html">세무사 소개</a>
+    <a href="../office.html">사무실 안내</a>
+    <a href="../services.html">업무 안내</a>
+    <a href="../insights.html" class="active">세무칼럼</a>
+    <a href="../contact.html" class="btn btn-primary">상담 안내 및 신청</a>
+  </nav>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="max-width: 860px;">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap;">
+          <span class="blog-cat">소득세</span>
+          <span class="blog-date">2025-07-21</span>
+        </div>
+        <h1 style="font-size: clamp(24px, 3vw, 34px); line-height: 1.35;">퇴직금과 세금:  퇴직소득세 계산 방법(엑셀 프로그램), 지급명세서, 퇴직연금(DC,DB) 이연퇴직소득세</h1>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width: 860px;">
+        <article class="post-article">
+          <span>
+                                        
+                                    </a>
+                                
+                        
+                    
+                    
+                
+                
+                    
+                        
+                            
+                                    
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            <blockquote>
+                                <p><span>퇴직금과 세금</span></p>
+                            </blockquote>
+                        
+                    
+                
+                
+                    
+                        
+                            
+                                    <p><span>회사를 다니다 그만두면 퇴직금이란 것을 받을 수 있습니다.</span></p><p><span>퇴직금은 【근로자퇴직급여보장법】이라는 법에 정해져 있기 때문에 무조건 줘야 하는 금액입니다.</span></p><p><span>퇴직금 지급대상은 근로계약을 체결한 근로자로서 </span><span><b>1년 이상 근무하고 퇴직하는 경우인데, 주당 15시간 이상을 근로한 사람만이 지급대상</b></span><span>입니다.</span></p><ul><li><p><span>다만, 근로계약을 체결하지 않고 3.3%처럼 사업소득을 지급했더라도 실질이 고용관계라면 퇴직금을 지급해야 할 수도 있음</span></p></li></ul><p><span>퇴직금은 대략 퇴직 전 3개월간의 평균 월급에 근속연수를 곱하면 대략 그 값이 나오게 되는데</span></p><ul><li><p><span>실무적으로는 1일당 평균임금을 구하여 재직일수를 곱해야 함</span></p></li></ul><p><span>평달에 500만원을 받고 있었는데 재직연수가 10년이라면 대략 5천만원이 퇴직금으로 지급됩니다.</span></p><p><span>누군가 퇴사하게 되면 회사에서는 퇴직금만 주고 끝나는 것이 아니라</span></p><p><span>퇴직과 관련된 세금문제를 처리해야 하는데,</span></p><p><span>먼저. 1.1일부터 지금까지 지급한 급여에 대해서 연말정산을 해서 세금을 정산하여 환급이 있으면 퇴직자에게 지급해야 하고,</span></p><p><span>다음으로는 </span><span><b>퇴직금에 대한 세금인 퇴직소득세(세목코드 21)를 계산</b></span><span>하여 </span></p><p><span>해당 퇴직소득세를 퇴직금을 지급할 때 제외하고 퇴직 한 달의 </span><span><b>다음 달 10일까지 원천세를 신고하면서 국가에 납부</b></span><span>해야 합니다.</span></p><p><span>위 내용을 정리하면 아래와 같습니다.</span></p>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            
+                                <div class="post-table-wrap"><table>
+                                    <tbody><tr><td>
+                                                <p><span>구분</span></p>
+                
+                                    </td><td>
+                                                <p><span>내용</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>지급대상</span></p>
+                
+                                    </td><td>
+                                                <p><span>근로자로 계속 근로기간 1년 이상</span></p><p><span> - 단, 주 15시간 이상 근로한 경우만</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>퇴직금액</span></p>
+                
+                                    </td><td>
+                                                <p><span>(퇴직 전 3개월간의 1일당 평균임금) × 30일 × (재직일수/365일) </span></p><p><span>- 대략 3개월의 평균 월급×재직연수</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>지급방법</span></p>
+                
+                                    </td><td>
+                                                
+                                                <p><span>퇴직 후 14일 이내 일시금으로 지급</span></p><ul><li><p><span>단, 퇴직연금 가입자는 연금계좌로 입금</span></p></li></ul>
+                                                
+                
+                                    </td></tr><tr><td>
+                                                <p><span>세금</span></p>
+                
+                                    </td><td>
+                                                <p><span>퇴직금에는 세금이 붙으므로, 세금을 계산하고 해당 금액은 제외하고 원천징수하여 나라에 납부해야 함(퇴직소득세)</span></p>
+                
+                                    </td></tr></tbody>
+                                </table></div>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            
+                                    
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            <blockquote>
+                                <p><span>퇴직소득 세액 계산방법</span></p>
+                            </blockquote>
+                        
+                    
+                
+                
+                    
+                        
+                            
+                                    <p><span>퇴직금도 소득이므로 퇴직소득으로 구분하고 세금을 뗍니다.</span></p><p><span>연봉과 근속연수에 따라서 다르지만, 퇴직금은 보통 천만 원단위 또는 억단위가 넘어가는 경우가 많은데</span></p><p><span>이를 1년간의 소득으로 보고 일반적인 방식으로 세금을 매긴다면  세금폭탄이 떨어지게 될 가능성이 높습니다. </span></p><p><span>그래서 세법에서는 퇴직소득은 특별하게 취급하여 별도로 세금을 계산하는데,</span></p><p><span><b>일단 &quot;분류과세&quot; 대상으로 구분하여, 다른 소득과 합산하지 않고 오로지 퇴직소득만 가지고 세금을 계산</b></span><span>합니다.</span></p><p><span>또한, </span><span><b>퇴직소득은 재직 중 오랜 기간 걸쳐 형성된 소득으로서, 이를 고려하여 근속연수공제와 연평균으로 환산</b></span><span>하여 세금을 계산합니다.</span></p><p><span>만약, 퇴직금이 1억원이고 재직기간이 10년이라면 1억원을 10년으로 나눈 1천만원을 연평균소득으로 보고  세금을 계산하는 방식입니다,</span></p><p><span>구체적인 계산방법은 아래와 같습니다.</span></p>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                                
+                                    <span>
+                                        <figure class="post-figure"><img src="../assets/images/blog/223939460296/02.png" alt="블로그 본문 이미지" loading="lazy" /></figure>
+                                    </a>
+                                
+                        
+                    
+                    
+                
+                
+                    
+                        
+                            
+                                    <p><span>퇴직금액에 먼저 근속연수공제를 빼주는데, 근속기간이 길 수록 공제금액이 커서 1년당 100, 200, 250,300만원 식으로 증가하는데, 근속이 20년 정도 되면 4천만원 정도를 빼줍니다.</span></p><p><span>그 다음은 환산급여를 만들어 주어야 하는데, 퇴직금은 월평균급여에 근속연수를 곱한 값이니까 일단 근속연수로 나누어주면 다시 월평균급여액이 나오고 여기에 12를 곱하여 연단위의 금액을 만들어 줍니다.</span></p><ul><li><p><span>이렇게 하는 이유는 세율이 연단위 금액에 맞추어져 있기 때문입니다.</span></p></li></ul><p><span>환산급여를 구한 후 다시 한번 환산급여공제를 해주는데, 이건 금액대 별로 얼마씩 빼주는 개념으로서, 구간별로 최대 100%에서 35%로 줄어들면서 공제가 됩니다.</span></p><p><span>환산급여공제까지 빼면 과세표준이 나오고  세율을 곱하면 세액이 나오는데 여기서 끝내면 안되고, 다시 12로 나누고 근속연수를 곱하여 환산해줘야 최종 세액이 산출됩니다.</span></p><ul><li><p><span>환산급여를 만들 때와 반대 방식으로 변환</span></p></li></ul><p><span>말로 하면 복잡하니까 예를 들어, 딱 10년을 재직하고 1억원을 퇴직금으로 받은 경우를 가정하여, 계산을 한번 해보겠습니다.</span></p>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            
+                                <div class="post-table-wrap"><table>
+                                    <tbody><tr><td>
+                                                <p><span>구분</span></p>
+                
+                                    </td><td>
+                                                <p><span>계산</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>퇴직소득금액</span></p>
+                
+                                    </td><td>
+                                                <p><span>100,000,000원</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>근속연수공제</span></p>
+                
+                                    </td><td>
+                                                <p><span>(10년) 15,000,000원</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>환산급여</span></p>
+                
+                                    </td><td>
+                                                <p><span>102,000,000원 = (100,000,000-15,000,000)÷10년×12</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>환산급여공제</span></p>
+                
+                                    </td><td>
+                                                <p><span>(1억원 초과 해당)</span></p><p><span>62,600,000원=(102,000,000-100,000,000)×45%+6170만원</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>과세표준</span></p>
+                
+                                    </td><td>
+                                                <p><span>39,400,000원</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>세율</span></p>
+                
+                                    </td><td>
+                                                <p><span>15% 구간</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>연평균산출세액</span></p>
+                
+                                    </td><td>
+                                                <p><span>4,650,000원= 39,400,000원×15% - 1,260,000원</span></p>
+                
+                                    </td></tr><tr><td>
+                                                <p><span>결정세액</span></p>
+                
+                                    </td><td>
+                                                <p><span>3,875,000원 = 4,650,000÷12×10</span></p>
+                
+                                    </td></tr></tbody>
+                                </table></div>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            
+                                    <p><span>퇴직금 1억원,  재직기간 10년에 대해 납부할 퇴직소득세는 387만원이고, 여기에 지방소득세 10% 38만원 정도가 더 붙으므로  최종적으로 내야 할 세금은 4,262,500원입니다.</span></p><p><span>1년에 1억원을 급여소득이나 다른 소득으로 받았다면 세금이 아무리 적게 나와도 2천만원 가량은 될 터인데,  </span><span><b>퇴직소득에 대한 세금은 상대적으로 매우 저렴(?)</b></span><span>하다는것을 알 수 있습니다.</span></p><p><span>위 예시에서 실효세율을 계산해보면 4,262,500/100,000,000원 = 4.3%정도 밖에 안되는 것입니다.</span></p><p><span>이런 이유로 세부담을 줄이고자 대표이사나 임원의 퇴직금을 매우 고액으로 선정하여 지급하기도 하는데,  세법 상 임원에 대한 퇴직금으로 처리할 수 있는 금액은 한도가 있으므로 주의해야 합니다.</span></p><ul><li><p><span>한도초과액은 급여로 보아 합산하여 누진과세됨</span></p></li></ul><p><span>퇴직소득세를 간단하게 계산할 수 있는 엑셀프로그램을 아래에 첨부하니, 필요하신 분들은 활용하시기 바랍니다.</span></p>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            
+                                <span><strong>첨부파일</strong></span>
+                                
+                                    <span>퇴직소득세간단계산(벨로소)</span><span>.xlsx</span>
+                                
+                                
+                                <a href="https://download.blog.naver.com/open/d94cc576653d3de1cc224c7b43a2dfa50a58aa4e98/EFsQaLdNxbbO9t5bLuoSggWaFwbSq-lwclgMM2cPkAUtG4K3VXwl6Pu_Au8IjWtdrzedSVvs8HwOpSsvqAIVsKIbG1NAaSs/%ED%87%B4%EC%A7%81%EC%86%8C%EB%93%9D%EC%84%B8%EA%B0%84%EB%8B%A8%EA%B3%84%EC%82%B0%28%EB%B2%A8%EB%A1%9C%EC%86%8C%29.xlsx" target="_blank" rel="noopener noreferrer">
+                                    <span>파일 다운로드</span>
+                                </a>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            
+                                    
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                            <blockquote>
+                                <p><span>퇴직소득세 납부와 퇴직연금(DC,DB) 이연퇴직소득세</span></p>
+                            </blockquote>
+                        
+                    
+                
+                
+                    
+                        
+                            
+                                    <p><span>퇴직금에 대한 세금을 계산하였다면, </span><span><b>다음 달 10일까지 해당 세금을 퇴직소득세(세목코드 21)로 원천세를 신고하고 납부</b></span><span>해야 합니다.</span></p><p><span>그리고 다음 해 3.10일까지 【퇴직소득 지급명세서】를 제출해야 하는데, 누구누구에게 얼마의 퇴직금을 줬고 세금은 얼마나 원천징수했다는 내용으로서 양식은 아래와 같습니다.</span></p>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                                
+                                    <span>
+                                        <figure class="post-figure"><img src="../assets/images/blog/223939460296/03.png" alt="블로그 본문 이미지" loading="lazy" /></figure>
+                                    </a>
+                                
+                        
+                    
+                    
+                
+                
+                    
+                        
+                            
+                                    <p><span>퇴직자에게는 퇴직금에서 퇴직소득세를 제외한 금액만을 지급해야 하며,  퇴직소득세로 이만큼 세금을 떼었다는 것을 【퇴직소득 원천징수영수증】을 지급하면서 알려줘야 할 것입니다.</span></p><ul><li><p><span>원천징수영수증은 지급명세서와 양식이 동일함</span></p></li></ul><p><span>그런데 DC, DB, IRP 등 퇴직연금에 가입되어 있는 직원의 경우에는 퇴직금을 직접 주지 않고 출금이 제한되는 연금계좌로 입금해 줍니다.</span></p><p><span>이렇게 연금계좌로 퇴직금이 입금되는 경우에는 퇴직금에 대한 세금을 국가에 퇴직 시점에 납부하지 않고</span></p><p><span>나중에 연금계좌에서 연금을 받을 때 납부하도록 납부시점을 유예해주게 되는데  이를 </span><span><b>이연퇴직소득세</b></span><span>라고합니다.</span></p>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                                
+                                    <span>
+                                        <figure class="post-figure"><img src="../assets/images/blog/223939460296/04.png" alt="블로그 본문 이미지" loading="lazy" /></figure>
+                                    </a>
+                                
+                            <p><span>퇴직연금으로 지급 시에는 처리방식이 180도 달라진다.</span></p>
+                        
+                    
+                    
+                
+                
+                    
+                        
+                            
+                                    <p><span>이렇게 퇴직연금 대상자의 경우에는, 아래와 같이 퇴직소득 지급명세서의 하단 [이연퇴직소득세액 계산] 항목에 그 내용을 적어주어야 합니다.</span></p>
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                                
+                                    <span>
+                                        <figure class="post-figure"><img src="../assets/images/blog/223939460296/05.png" alt="블로그 본문 이미지" loading="lazy" /></figure>
+                                    </a>
+                                
+                        
+                    
+                    
+                
+                
+                    
+                        
+                            
+                                    <p><span>만약, 퇴직금 1억원에 대한 퇴직소득세가 400만원인데, 퇴직금의 절반인 5천만원만 퇴직연금 계좌로 입금한 경우에는 이연퇴직소득세는 퇴직소득세의 50%인 200만원이되고,</span></p><p><span>퇴직시에 200만원만 원천징수하여 원천세로 국가에 납부하고,  1억원에서 200만원을 제외하고 나머지 9천8백만원은 퇴직연금 계좌로 입금하면 됩니다.</span></p><p><span>납부가 이연된 이연퇴직소득세 200만원은 나중에 퇴직연금계좌에서 연금 등으로 수령할 경우 해당 세금을 실제로 국가에 납부하게 됩니다.</span></p><p><span>퇴직자가 퇴직연금 수령 시 납부해야 하는 세금에 대해서는 아래 글을 참고하시기 바랍니다.</span></p><p><span><a href="https://blog.naver.com/veltax/223561799539" target="_blank" rel="noopener noreferrer">https://blog.naver.com/veltax/223561799539</a></span></p>
+                            
+                        
+                    
+                    
+                                
+                
+                    
+                        
+                            
+                                    <p><span>임원에 대한 퇴직금 한도액 등에 대한 내용은 아래 글을 참고하시기 바랍니다.</span></p><p><span><a href="https://blog.naver.com/veltax/223770906785" target="_blank" rel="noopener noreferrer">https://blog.naver.com/veltax/223770906785</a></span></p>
+                            
+                        
+                    
+                    
+                                
+                
+                    
+                        
+                            
+                                    
+                            
+                        
+                    
+                    
+                                
+                    
+                        
+                                
+                                    <span>
+                                        <figure class="post-figure"><img src="../assets/images/blog/223939460296/06.jpg" alt="블로그 본문 이미지" loading="lazy" /></figure>
+                                    </a>
+          <p class="post-footer-date">작성일: 2025-07-21</p>
+        </article>
+
+        <div class="post-actions-bar">
+          <a href="../insights.html" class="btn btn-outline btn-sm">← 칼럼 목록으로</a>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-outline btn-sm copy-link-btn" data-copy-link>이 글 링크 복사하기</button>
+            <a href="https://blog.naver.com/veltax/223939460296" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">블로그에서 보기</a>
+          </div>
+        </div>
+
+        <aside class="post-author-box">
+          <img src="../assets/images/profile-shin.png" alt="신상훈 대표세무사" class="post-author-img" />
+          <div style="flex: 1;">
+            <span class="section-eyebrow" style="margin-bottom: 4px;">Rise Tax Accounting</span>
+            <h2 style="margin: 0 0 6px; font-size: 20px;">신상훈 대표세무사</h2>
+            <p style="margin: 0 0 14px; font-size: 14.5px; color: var(--ink-muted);">
+              국세청 11년·국민건강보험공단 5년 근무 경력의 대표세무사가 직접 상담해 드립니다.
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="../contact.html" class="btn btn-primary btn-sm">이 주제로 상담 신청하기</a>
+              <a href="http://pf.kakao.com/_WjQQn/chat" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <img src="../assets/images/kakao-logo.png" alt="카카오톡" style="width: 18px; height: 18px; flex-shrink: 0;" />
+                카카오톡 1:1 문의
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">
+            <img src="../assets/images/logo-horizontal-white.png" alt="라이즈세무회계" />
+          </div>
+          <div class="footer-info">
+            <span><strong>상호:</strong> 라이즈세무회계 &nbsp;|&nbsp; <strong>대표자:</strong> 신상훈 &nbsp;|&nbsp; <strong>사업자등록번호:</strong> 171-14-02869</span>
+            <span><strong>주소:</strong> 서울특별시 송파구 백제고분로7길 41, 2층 201-A호 (잠실동, NS파인트리)</span>
+            <span><strong>대표전화:</strong> 02-422-1263 &nbsp;|&nbsp; <strong>팩스:</strong> 02-422-1264 &nbsp;|&nbsp; <strong>이메일:</strong> risejamsil@naver.com</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="../about.html">세무사 소개</a>
+          <a href="../office.html">사무실 안내</a>
+          <a href="../office.html#location">오시는 길</a>
+          <a href="../services.html">업무 안내</a>
+          <a href="../insights.html">세무칼럼</a>
+          <a href="../contact.html">상담 안내</a>
+          <a href="http://pf.kakao.com/_WjQQn/chat" target="_blank" rel="noopener noreferrer">카카오톡 채널</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 라이즈세무회계 (Rise Tax Accounting). All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="../privacy.html">개인정보처리방침</a>
+          <a href="../terms.html">이용약관</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar">
+    <a href="tel:02-422-1263" class="sticky-call">전화 상담</a>
+    <a href="http://pf.kakao.com/_WjQQn/chat" target="_blank" rel="noopener noreferrer" class="sticky-kakao">카톡 문의</a>
+    <a href="../contact.html" class="sticky-consult">상담 신청</a>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
