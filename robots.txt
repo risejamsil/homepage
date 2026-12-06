@@ -1,3 +1,6 @@
+User-agent: Yeti
+Disallow: /posts/
+
 User-agent: *
 Allow: /
 Sitemap: https://www.risetax.kr/sitemap.xml
