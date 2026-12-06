@@ -411,6 +411,8 @@ def render_static_post_html(post: dict) -> str:
   <meta property="og:title" content="{title_esc} | 라이즈세무회계" />
   <meta property="og:description" content="{summary_esc}" />
   <script type="application/ld+json">{ld_json}</script>
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
